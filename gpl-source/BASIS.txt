@@ -1,0 +1,5 @@
+CarDroid – GPL-Quellcode der geaenderten Tesla-Android-Dateien
+Basis: github.com/tesla-android/android-raspberry-pi @ 7104721dd81f4a4e2d639d0cd7a10ae075ca33bd
+vendor/tesla-android @ 539535243f0b1db1ab63c237eb708b1d7d8f4528
+Kernel-Quellcode unveraendert; geaendert ist nur die Kernel-Konfiguration (android-raspberry-pi/aosptree/vendor/devices-community/gd_rpi4/kernel.config).
+Alle anderen Projekte (AOSP, GloDroid, uebrige Tesla-Android-Teile) unveraendert in den Versionen dieses Manifests.

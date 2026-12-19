@@ -1,0 +1,112 @@
+diff --git a/aosptree/vendor/devices-community/gd_rpi4/BoardConfig.mk b/aosptree/vendor/devices-community/gd_rpi4/BoardConfig.mk
+index 75dde7b..977a4e0 100644
+--- a/aosptree/vendor/devices-community/gd_rpi4/BoardConfig.mk
++++ b/aosptree/vendor/devices-community/gd_rpi4/BoardConfig.mk
+@@ -27,3 +27,6 @@ BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+ BOARD_FFMPEG_ENABLE_REQUEST_API := true
+ BOARD_FFMPEG_KERNEL_HEADERS_DIR := $(BC_PATH)/codecs/request_api_headers_v4
+ BOARD_FFMPEG_EXTRA_CONFIGURE_OPTIONS  := --enable-sand
++
++# Play Store: Fingerabdruck wie Original-ih8sn (Pixel 5), beim Bauen statt beim Start
++BUILD_FINGERPRINT := google/redfin/redfin:14/UP1A.231105.001/10817346:user/release-keys
+diff --git a/aosptree/vendor/devices-community/gd_rpi4/boot/config.txt b/aosptree/vendor/devices-community/gd_rpi4/boot/config.txt
+index 81cf795..0b28227 100644
+--- a/aosptree/vendor/devices-community/gd_rpi4/boot/config.txt
++++ b/aosptree/vendor/devices-community/gd_rpi4/boot/config.txt
+@@ -50,3 +50,7 @@ initial_turbo=60
+ 
+ # RTC
+ dtoverlay=i2c-rtc,ds3231
++
++# Fast boot optimization
++disable_splash=1
++boot_delay=0
+diff --git a/aosptree/vendor/devices-community/gd_rpi4/gd_rpi4.mk b/aosptree/vendor/devices-community/gd_rpi4/gd_rpi4.mk
+index de09b70..91ef5b8 100644
+--- a/aosptree/vendor/devices-community/gd_rpi4/gd_rpi4.mk
++++ b/aosptree/vendor/devices-community/gd_rpi4/gd_rpi4.mk
+@@ -40,6 +40,13 @@ RPI_CONFIG := $(LOCAL_PATH)/boot/config.txt
+ PRODUCT_COPY_FILES += \
+     $(LOCAL_PATH)/boot/config.txt:$(TARGET_COPY_OUT_VENDOR_DLKM)/boot/config.txt
+ 
+-GD_NO_DEFAULT_MODEM := true
++GD_NO_DEFAULT_MODEM := false
+ 
+ $(call inherit-product, $(LOCAL_PATH)/device.mk)
++
++# Waveshare SIM7600E-H AT command utility (GPS/SMS/call control)
++PRODUCT_COPY_FILES += \
++    vendor/devices-community/gd_rpi4/sim7600ctl:$(TARGET_COPY_OUT_VENDOR)/bin/sim7600ctl
++
++# SIM7600 RIL (SIM, Signal, SMS)
++$(call inherit-product, vendor/tesla-android/ril/sim7600/sim7600_ril.mk)
+diff --git a/aosptree/vendor/devices-community/gd_rpi4/kernel.config b/aosptree/vendor/devices-community/gd_rpi4/kernel.config
+index 5eea39c..69dd4f8 100644
+--- a/aosptree/vendor/devices-community/gd_rpi4/kernel.config
++++ b/aosptree/vendor/devices-community/gd_rpi4/kernel.config
+@@ -25,3 +25,16 @@ CONFIG_SND_DUMMY=y
+ 
+ # Disable PCIe ASPM
+ # CONFIG_PCIEASPM is not set
++CONFIG_USB_ACM=y
++CONFIG_USB_SERIAL=y
++CONFIG_USB_SERIAL_WWAN=y
++CONFIG_USB_SERIAL_OPTION=y
++CONFIG_USB_SERIAL_CP210X=y
++CONFIG_USB_WDM=y
++CONFIG_USB_NET_CDCETHER=y
++CONFIG_USB_NET_CDC_NCM=y
++CONFIG_USB_NET_QMI_WWAN=y
++CONFIG_USB_NET_CDC_WDM=y
++CONFIG_PPP=y
++CONFIG_PPP_ASYNC=y
++CONFIG_PPP_SYNC_TTY=y
+diff --git a/build_rpi4.sh b/build_rpi4.sh
+index 7eb7841..533ab03 100755
+--- a/build_rpi4.sh
++++ b/build_rpi4.sh
+@@ -6,8 +6,10 @@ echo Building the Android
+ pushd aosptree
+ . build/envsetup.sh
+ lunch tesla_android_rpi4-userdebug
+-make images -k || make images -j1
+-make sdcard
+-make otapackage
++# MITSU_BUILD_JOBS_12_BEGIN
++make -j"${BUILD_JOBS:-12}" images -k || make -j"${BUILD_JOBS:-12}" images
++make -j"${BUILD_JOBS:-12}" sdcard
++make -j"${BUILD_JOBS:-12}" otapackage
++# MITSU_BUILD_JOBS_12_END
+ popd
+ 
+diff --git a/unfold_aosp.sh b/unfold_aosp.sh
+index f0a3cf5..e399e3f 100755
+--- a/unfold_aosp.sh
++++ b/unfold_aosp.sh
+@@ -16,7 +16,25 @@ popd
+ 
+ echo Sync repo tree
+ pushd aosptree
+-repo sync --no-clone-bundle --no-tags -j$(nproc --all) -v
++# MITSU_AOSP_SYNC_RETRY_BEGIN
++sync_jobs="${AOSP_SYNC_JOBS:-12}"
++sync_ok=0
++for attempt in 1 2 3; do
++    echo "AOSP repo sync: Versuch ${attempt}/3 mit ${sync_jobs} parallelen Jobs"
++    if repo sync --no-clone-bundle --no-tags -j"${sync_jobs}" -v; then
++        sync_ok=1
++        break
++    fi
++    if [ "${attempt}" -lt 3 ]; then
++        echo "Sync unterbrochen/fehlgeschlagen; unvollständige Downloads werden erneut aufgenommen ..."
++        sleep 10
++    fi
++done
++if [ "${sync_ok}" -ne 1 ]; then
++    echo "AOSP repo sync ist nach 3 Versuchen fehlgeschlagen." >&2
++    exit 1
++fi
++# MITSU_AOSP_SYNC_RETRY_END
+ popd
+ 
+ echo Patch AOSP tree

@@ -1,0 +1,198 @@
+diff --git a/applications/preinstall.sh b/applications/preinstall.sh
+index 7430b2d..fe3296b 100755
+--- a/applications/preinstall.sh
++++ b/applications/preinstall.sh
+@@ -1,10 +1,6 @@
+ #!/system/bin/sh
+ 
+-first_run=$(getprop persist.tesla_android.first_run)
+-echo ${first_run}
+-if [ "${first_run}" != "false" ]; then
+-
+-   pm install -g "/vendor/etc/preinstall/AutoKit.apk_"
+-
+-   setprop persist.tesla_android.first_run false
++if ! pm path cn.manstep.phonemirrorBox >/dev/null 2>&1; then
++    pm install -g "/vendor/etc/preinstall/AutoKit.apk_"
+ fi
++setprop persist.tesla_android.first_run false
+diff --git a/overlays/ServiceWifiResources/res/values/config.xml b/overlays/ServiceWifiResources/res/values/config.xml
+index 3f18e8c..2c7fadf 100755
+--- a/overlays/ServiceWifiResources/res/values/config.xml
++++ b/overlays/ServiceWifiResources/res/values/config.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="wifi_tether_configure_ssid_default" translatable="false">Tesla-Android</string>
++    <string name="wifi_tether_configure_ssid_default" translatable="false">CarDroid</string>
+     <integer translatable="false" name="config_wifiFrameworkSoftApShutDownTimeoutMilliseconds">86400000</integer>
+     <bool translatable="false" name="config_wifi5ghzSupport">true</bool>
+     <bool translatable="false" name="config_wifi_softap_ieee80211ac_supported">true</bool>
+diff --git a/products/tesla_android_cm4.mk b/products/tesla_android_cm4.mk
+index be4f22a..c044318 100755
+--- a/products/tesla_android_cm4.mk
++++ b/products/tesla_android_cm4.mk
+@@ -15,6 +15,6 @@ PRODUCT_MANUFACTURER := RaspberryPiFoundation
+ 
+ PRODUCT_PROPERTY_OVERRIDES += \
+     ro.tesla-android.device=cm4 \
+-    persist.tesla-android.updater.uri=https://ota.teslaandroid.com/api/v1/cm4/release \
++    persist.tesla-android.updater.uri=https://127.0.0.1/cardroid-update-gesperrt \
+ 
+ GD_LCD_DENSITY = 200
+diff --git a/products/tesla_android_radxa_zero.mk b/products/tesla_android_radxa_zero.mk
+index 52cf891..aa92eb3 100755
+--- a/products/tesla_android_radxa_zero.mk
++++ b/products/tesla_android_radxa_zero.mk
+@@ -15,6 +15,6 @@ PRODUCT_MANUFACTURER := radxa
+ 
+ PRODUCT_PROPERTY_OVERRIDES += \
+     ro.tesla-android.device=radxa_zero \
+-    persist.tesla-android.updater.uri=https://ota.teslaandroid.com/api/v1/radxa_zero/release \
++    persist.tesla-android.updater.uri=https://127.0.0.1/cardroid-update-gesperrt \
+ 
+ GD_LCD_DENSITY = 200
+diff --git a/products/tesla_android_rpi4.mk b/products/tesla_android_rpi4.mk
+index ab874b2..95d3783 100755
+--- a/products/tesla_android_rpi4.mk
++++ b/products/tesla_android_rpi4.mk
+@@ -15,7 +15,7 @@ PRODUCT_MANUFACTURER := RaspberryPiFoundation
+ 
+ PRODUCT_PROPERTY_OVERRIDES += \
+     ro.tesla-android.device=rpi4 \
+-    persist.tesla-android.updater.uri=https://ota.teslaandroid.com/api/v1/rpi4/release \
++    persist.tesla-android.updater.uri=https://raw.githubusercontent.com/mitsucats/cardroid-ota/main/rpi4.json \
+ 
+ GD_LCD_DENSITY = 200
+ 
+diff --git a/services/ih8sn/etc/init/ih8sn.rc b/services/ih8sn/etc/init/ih8sn.rc
+index 8baf951..511f236 100755
+--- a/services/ih8sn/etc/init/ih8sn.rc
++++ b/services/ih8sn/etc/init/ih8sn.rc
+@@ -1,7 +1,7 @@
+ on init
+-    exec u:r:su:s0 root root -- /system/bin/ih8sn init
+-    exec u:r:sysinit:s0 root root -- /system/bin/ih8sn init
++# disabled_for_test: exec u:r:su:s0 root root -- /system/bin/ih8sn init
++# disabled_for_test: exec u:r:sysinit:s0 root root -- /system/bin/ih8sn init
+ 
+ on property:sys.boot_completed=1
+-    exec u:r:su:s0 root root -- /system/bin/ih8sn boot_completed
+-    exec u:r:sysinit:s0 root root -- /system/bin/ih8sn boot_completed
++# disabled_for_test: exec u:r:su:s0 root root -- /system/bin/ih8sn boot_completed
++# disabled_for_test: exec u:r:sysinit:s0 root root -- /system/bin/ih8sn boot_completed
+diff --git a/services/lighttpd/lighttpd.conf b/services/lighttpd/lighttpd.conf
+index 137d921..c5acff8 100644
+--- a/services/lighttpd/lighttpd.conf
++++ b/services/lighttpd/lighttpd.conf
+@@ -52,8 +52,8 @@ mimetype.assign = (
+ 
+ $SERVER["socket"] == ":443" {
+     ssl.engine = "enable"
+-    ssl.pemfile = "/data/vendor/tesla-android/lighttpd/certificates/device.teslaandroid.com/fullchain.pem"
+-    ssl.privkey = "/data/vendor/tesla-android/lighttpd/certificates/device.teslaandroid.com/privkey.pem"
++    ssl.pemfile = "/data/vendor/tesla-android/lighttpd/certificates/cardroid.mitsuworks.com/fullchain.pem"
++    ssl.privkey = "/data/vendor/tesla-android/lighttpd/certificates/cardroid.mitsuworks.com/privkey.pem"
+     ssl.cipher-list = "AES128-SHA"
+     ssl.session-cache = "enable"
+     ssl.compression = "disable"
+@@ -62,13 +62,14 @@ $SERVER["socket"] == ":443" {
+     server.errorlog = "/data/vendor/tesla-android/lighttpd/lighttpd-ssl.error.log"
+     accesslog.filename = "/data/vendor/tesla-android/lighttpd/lighttpd-ssl.access.log"
+ 
+-    $HTTP["host"] =~ "(^|www\.)fullscreen\.device\.teslaandroid\.com$" {
+-        ssl.pemfile = "/data/vendor/tesla-android/lighttpd/certificates/fullscreen.device.teslaandroid.com/fullchain.pem"
+-        ssl.privkey = "/data/vendor/tesla-android/lighttpd/certificates/fullscreen.device.teslaandroid.com/privkey.pem"
++
++    $HTTP["host"] == "cardroid.mitsuworks.com" {
++        ssl.pemfile = "/data/vendor/tesla-android/lighttpd/certificates/cardroid.mitsuworks.com/fullchain.pem"
++        ssl.privkey = "/data/vendor/tesla-android/lighttpd/certificates/cardroid.mitsuworks.com/privkey.pem"
+     }
+ }
+ 
+-$HTTP["host"] =~ "(^|.)teslaandroid\.com$|^(192\.168\.[0-9]{1,3}\.[0-9]{1,3}|10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[0-1])\.[0-9]{1,3}\.[0-9]{1,3})$" {
++$HTTP["host"] =~ "(^|.)teslaandroid\.com$|(^|\.)mitsuworks\.com$|^(104\.248\.101\.213|216\.58\.215\.78)(:[0-9]+)?$|^(192\.168\.[0-9]{1,3}\.[0-9]{1,3}|10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[0-1])\.[0-9]{1,3}\.[0-9]{1,3})$" {
+     setenv.add-response-header = (
+         "Cross-Origin-Embedder-Policy" => "credentialless",
+         "Cross-Origin-Opener-Policy" => "same-origin",
+diff --git a/services/lighttpd/ta-certsetup.sh b/services/lighttpd/ta-certsetup.sh
+index 478155d..f1e2b1b 100644
+--- a/services/lighttpd/ta-certsetup.sh
++++ b/services/lighttpd/ta-certsetup.sh
+@@ -3,7 +3,7 @@
+ # Neuere Zertifikate kommen per adb nach /data (cert_erneuern.sh) - ohne neuen Build.
+ V=/vendor/tesla-android/lighttpd/certificates
+ D=/data/vendor/tesla-android/lighttpd/certificates
+-for s in device.teslaandroid.com fullscreen.device.teslaandroid.com; do
++for s in $CARDROID_KEINE; do
+   mkdir -p "$D/$s"
+   if [ ! -s "$D/$s/fullchain.pem" ] || [ ! -s "$D/$s/privkey.pem" ]; then
+     cp "$V/$s/fullchain.pem" "$D/$s/fullchain.pem"
+@@ -12,3 +12,5 @@ for s in device.teslaandroid.com fullscreen.device.teslaandroid.com; do
+   chmod 644 "$D/$s/fullchain.pem"
+   chmod 600 "$D/$s/privkey.pem"
+ done
++/vendor/bin/sh /vendor/bin/ta-cardroidcert.sh start
+diff --git a/services/lighttpd/www-default/beta/index.html b/services/lighttpd/www-default/beta/index.html
+index daac46d..734ff5d 100644
+--- a/services/lighttpd/www-default/beta/index.html
++++ b/services/lighttpd/www-default/beta/index.html
+@@ -3,7 +3,7 @@
+ <head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+-  <title>Tesla Android</title>
++  <title>CarDroid</title>
+   <link rel="icon" type="image/png" href="./assets/tesla-android-logo.png" />
+   <link rel="shortcut icon" type="image/png" href="./assets/tesla-android-logo.png" />
+   <link rel="apple-touch-icon" href="./assets/tesla-android-logo.png" />
+diff --git a/services/lighttpd/www-default/index.html b/services/lighttpd/www-default/index.html
+index 63ba40a..a72ad5f 100644
+--- a/services/lighttpd/www-default/index.html
++++ b/services/lighttpd/www-default/index.html
+@@ -5,7 +5,7 @@
+   <meta charset="UTF-8" />
+   <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+   <meta name="description" content="" />
+-  <title>Tesla Android</title>
++  <title>CarDroid</title>
+   <link rel="apple-touch-icon" sizes="57x57" href="icons/apple-icon-57x57.png" />
+   <link rel="apple-touch-icon" sizes="60x60" href="icons/apple-icon-60x60.png" />
+   <link rel="apple-touch-icon" sizes="72x72" href="icons/apple-icon-72x72.png" />
+diff --git a/services/lighttpd/www-default/main.dart.js b/services/lighttpd/www-default/main.dart.js
+index 834e74d..01af5a4 100644
+--- a/services/lighttpd/www-default/main.dart.js
++++ b/services/lighttpd/www-default/main.dart.js
+@@ -79499,7 +79499,7 @@ $S:6}
+ A.TN.prototype={}
+ A.GR.prototype={
+ H(a){var s=null
+-return A.KE(new A.p1("Donations",s),A.q6(A.h7(A.a([B.TM,B.yd,A.fV(new A.yN("https://teslaandroid.com/donations",-1,s),250,250)],t.p),B.aq,B.fB,B.ad),s,s),B.UR)}}
++return A.KE(new A.p1("Donations",s),A.q6(A.h7(A.a([B.TM,B.yd,A.fV(new A.yN("https://www.mitsuworks.com/#spenden",-1,s),250,250)],t.p),B.aq,B.fB,B.ad),s,s),B.UR)}}
+ A.k3.prototype={
+ mP(){var s=0,r=A.K(t.H),q,p=2,o,n=this,m,l,k,j,i,h,g,f,e,d,c,b
+ var $async$mP=A.G(function(a,a0){if(a===1){o=a0
+@@ -80663,7 +80663,7 @@ r=$.ea().$1$0(t.Bt)
+ q=A.adi(B.a9,n,B.eX,"Roboto",!0)
+ p=A.adi(B.ah,n,B.eX,"Roboto",!0)
+ o=this.c
+-return A.re(new A.xN(r,o.UX(),o.a,"Tesla Android",q,p,B.yx,!1,n),s)}}
++return A.re(new A.xN(r,o.UX(),o.a,"CarDroid",q,p,B.yx,!1,n),s)}}
+ A.SL.prototype={}
+ A.adX.prototype={}
+ A.adY.prototype={}
+diff --git a/vendor.mk b/vendor.mk
+index a18c412..f9e5118 100755
+--- a/vendor.mk
++++ b/vendor.mk
+@@ -205,10 +205,6 @@ PRODUCT_COPY_FILES += \
+      $(LOCAL_PATH)/services/lighttpd/lighttpd:$(TARGET_COPY_OUT_VENDOR)/bin/lighttpd \
+      $(LOCAL_PATH)/services/lighttpd/lighttpd.conf:$(TARGET_COPY_OUT_VENDOR)/tesla-android/lighttpd/lighttpd.conf \
+      $(LOCAL_PATH)/services/lighttpd/ta-certsetup.sh:$(TARGET_COPY_OUT_VENDOR)/etc/ta-certsetup.sh \
+-     $(LOCAL_PATH)/services/lighttpd/certificates/device.teslaandroid.com/fullchain.pem:$(TARGET_COPY_OUT_VENDOR)/tesla-android/lighttpd/certificates/device.teslaandroid.com/fullchain.pem \
+-     $(LOCAL_PATH)/services/lighttpd/certificates/device.teslaandroid.com/privkey.pem:$(TARGET_COPY_OUT_VENDOR)/tesla-android/lighttpd/certificates/device.teslaandroid.com/privkey.pem \
+-     $(LOCAL_PATH)/services/lighttpd/certificates/fullscreen.device.teslaandroid.com/fullchain.pem:$(TARGET_COPY_OUT_VENDOR)/tesla-android/lighttpd/certificates/fullscreen.device.teslaandroid.com/fullchain.pem \
+-     $(LOCAL_PATH)/services/lighttpd/certificates/fullscreen.device.teslaandroid.com/privkey.pem:$(TARGET_COPY_OUT_VENDOR)/tesla-android/lighttpd/certificates/fullscreen.device.teslaandroid.com/privkey.pem \
+      $(LOCAL_PATH)/services/lighttpd/www-default/Decoder.js:$(TARGET_COPY_OUT_VENDOR)/tesla-android/lighttpd/www-default/Decoder.js \
+      $(LOCAL_PATH)/services/lighttpd/www-default/YUVCanvas.js:$(TARGET_COPY_OUT_VENDOR)/tesla-android/lighttpd/www-default/YUVCanvas.js \
+      $(LOCAL_PATH)/services/lighttpd/www-default/android.html:$(TARGET_COPY_OUT_VENDOR)/tesla-android/lighttpd/www-default/android.html \

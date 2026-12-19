@@ -1,0 +1,14 @@
+# Niemals hochladen / never commit
+*.pem
+*.pk8
+*.key
+*.p12
+*.jks
+*.apk
+*.img
+*.img.xz
+*.zip
+*_url.txt
+.cardroid_github
+cardroid_cert/
+variante_sicherung*/

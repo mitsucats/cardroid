@@ -51,13 +51,13 @@ No soldering required.
 Fallback without certificate: open `https://104.248.101.213` and choose *Advanced → Proceed* once.
 Stuck on an old page? Clear cache and site data in the Tesla browser.
 
-Full guide: [docs/INSTALL.md](docs/INSTALL.md)
+Full guide: [android14/INSTALL.md](android14/INSTALL.md)
 
 ## Repository layout
 
 | Folder | Content |
 |---|---|
-| `gpl-source/` | source code of the modified Tesla Android files (GPL‑3.0), plus `BASIS.txt` with the exact original versions |
+| `android14/gpl-source/` | source code of the modified Tesla Android files (GPL‑3.0), plus `BASIS.txt` with the exact original versions |
 | `docs/` | installation guide |
 
 
@@ -87,3 +87,8 @@ CarDroid is and stays free. If you'd like to say thanks, there is an optional do
 ## Safety
 
 Only operate the display as traffic laws allow. Watch videos or type longer input only while parked or let a passenger do it. Use at your own risk.
+
+## Android 14 / Android 15
+
+- **Android 14**: [android14/](android14/) – releases `a14-v…`
+- **Android 15**: [android15/](android15/) – coming soon

@@ -45,13 +45,13 @@ Kein Löten nötig.
 Notweg ohne Zertifikat: `https://104.248.101.213` öffnen und einmal *Erweitert → Weiter* wählen.
 Hängt eine alte Seite? Im Tesla‑Browser Cache und Websitedaten löschen.
 
-Ausführliche Anleitung: [docs/INSTALL.md](docs/INSTALL.md)
+Ausführliche Anleitung: [android14/INSTALL.md](android14/INSTALL.md)
 
 ## Aufbau des Repos
 
 | Ordner | Inhalt |
 |---|---|
-| `gpl-source/` | Quellcode der geänderten Tesla‑Android‑Dateien (GPL‑3.0), dazu `BASIS.txt` mit den genauen Original‑Ständen |
+| `android14/gpl-source/` | Quellcode der geänderten Tesla‑Android‑Dateien (GPL‑3.0), dazu `BASIS.txt` mit den genauen Original‑Ständen |
 | `docs/` | Installationsanleitung |
 
 
@@ -79,3 +79,8 @@ CarDroid ist und bleibt kostenlos. Wer Danke sagen möchte, findet auf der [Webs
 ## Sicherheit
 
 Bediene das Display nur so, wie es die Verkehrsregeln erlauben. Videos und längere Eingaben nur im Stand oder durch Mitfahrende. Nutzung auf eigene Verantwortung.
+
+## Android 14 / Android 15
+
+- **Android 14**: [android14/](android14/) – Releases `a14-v…`
+- **Android 15**: [android15/](android15/) – kommt bald

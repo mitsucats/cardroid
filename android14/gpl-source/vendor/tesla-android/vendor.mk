@@ -3,7 +3,7 @@
 # Version
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.tesla-android.build.version=2026.12.21 \
+    ro.tesla-android.build.version=2026.12.22 \
 
 ################################################################################
 

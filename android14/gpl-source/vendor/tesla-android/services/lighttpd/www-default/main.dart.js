@@ -78439,7 +78439,7 @@ $S:491}
 A.a0x.prototype={
 $0(){var s=this.a,r=s.$1$0(t.kE)
 s.$1$0(t.J9)
-return new A.OZ(r,"https://api.github.com")},
+return new A.OZ(r,"https://127.0.0.1:1")},
 $S:492}
 A.a0b.prototype={
 $0(){var s=this.a
@@ -83547,7 +83547,7 @@ B.ls=new A.JY()
 B.CN=new A.P("Frontend Beta","Performance improvements","You can now access the beta CarDroid frontend app at cardroid.mitsuworks.com. The new app uses much less memory and consumes less resources.")
 B.CU=new A.P("Bluetooth Audio","Stability improvements","BT Audio shouldn't interfere with Browser Audio anymore, if you intend to pair your car with the device via BT make sure to disable Browser Audio first.")
 B.Ka=A.a(s([B.CN,B.CU]),t.O)
-B.a02=new A.bx("2026.12.21",B.Ka)
+B.a02=new A.bx("2026.12.22",B.Ka)
 B.DD=new A.P("NVMe Endurance","Stability improvements","This version improves NVMe reliability by reducing write caching that could have resulted in a corrupt filesystem on power loss.")
 B.MF=A.a(s([B.DD]),t.O)
 B.a0g=new A.bx("2026.3.1",B.MF)
@@ -83673,7 +83673,7 @@ B.Dc=new A.P("Full-Screen launcher","Usability improvements",'An early Full-Scre
 B.Df=new A.P("Networking","Routing improvements","You can access your CarDroid by typing using cardroid.mitsuworks.com instead of typing the IP address.\n\nThe DHCP server is no longer using a public IP range. CarDroid switched to a Carrier-grade NAT range.")
 B.C5=new A.P("Android Platform","Boot time optimization","Version 2023.20.1 takes ~10s less to boot when compared to 2023.18. This was made possible by changing the Wi-Fi network initialisation code.")
 B.CF=new A.P("Wi-Fi","Performance improvements","Version 2023.20.1 add support for 5GHz Wi-Fi. The new future can be manually enabled in Settings and should improve the network speed significantly.\n\nUsers with their own routers can now disable to CarDroid Wi-Fi network altogether.")
-B.DX=new A.P("Flutter App","Stability improvements","Version 2023.20.1 improves the Connectivity Check module. The app is also fully integrated with a self-hosted instance of Sentry(Performance monitoring & Error Tracking).\n\nThe data is anonymised and no fingerprints are captured. Crash logs contain the version of firmware and display resolution. ")
+B.DX=new A.P("Flutter App","Stability improvements","Version 2023.20.1 improves the Connectivity Check module. ")
 B.N4=A.a(s([B.DJ,B.Dc,B.Df,B.C5,B.CF,B.DX]),t.O)
 B.a_W=new A.bx("2023.20.1",B.N4)
 B.Dp=new A.P("Virtual display","Performance improvements","Variable refresh rate mechanism introduced in 2023.18.1 is disabled due to its negative impact on the input latency and animation smoothness.")

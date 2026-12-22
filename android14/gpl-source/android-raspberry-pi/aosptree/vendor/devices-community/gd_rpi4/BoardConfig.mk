@@ -30,3 +30,6 @@ BOARD_FFMPEG_EXTRA_CONFIGURE_OPTIONS  := --enable-sand
 
 # Play Store: Fingerabdruck wie Original-ih8sn (Pixel 5), beim Bauen statt beim Start
 BUILD_FINGERPRINT := google/redfin/redfin:14/UP1A.231105.001/10817346:user/release-keys
+
+# CarDroid: Anzeige unter Build-Nummer
+BUILD_DISPLAY_ID := CarDroid A14

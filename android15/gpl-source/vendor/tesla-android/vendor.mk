@@ -3,7 +3,7 @@
 # Version
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.tesla-android.build.version=2026.12.22 \
+    ro.tesla-android.build.version=2026.12.23 \
 
 ################################################################################
 
@@ -72,16 +72,16 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.tesla-android.offline-mode.is_enabled=1 \
     persist.tesla-android.offline-mode.telemetry.is_enabled=1 \
     persist.tesla-android.offline-mode.tesla-firmware-downloads=1 \
-    persist.tesla-android.virtual-display.resolution.width=1088 \
-    persist.tesla-android.virtual-display.resolution.height=832 \
+    persist.tesla-android.virtual-display.resolution.width=1024 \
+    persist.tesla-android.virtual-display.resolution.height=768 \
     persist.tesla-android.virtual-display.refresh_rate=30 \
     persist.tesla-android.virtual-display.quality=70 \
-    persist.tesla-android.virtual-display.density=200 \
-    persist.tesla-android.virtual-display.resolutionPreset=0 \
+    persist.tesla-android.virtual-display.density=175 \
+    persist.tesla-android.virtual-display.resolutionPreset=1 \
     persist.tesla-android.virtual-display.renderer=0 \
     persist.tesla-android.virtual-display.is-rear-display-enabled=0 \
     persist.tesla-android.virtual-display.is-rear-display-prioritised=0 \
-    persist.drm_hwc.headless.config="1088x832@30" \
+    persist.drm_hwc.headless.config="1024x768@30" \
     persist.tesla-android.browser_audio.is_enabled=0 \
     persist.tesla-android.browser_audio.volume=100 \
     persist.tesla-android.virtual-display.is_responsive=0 \

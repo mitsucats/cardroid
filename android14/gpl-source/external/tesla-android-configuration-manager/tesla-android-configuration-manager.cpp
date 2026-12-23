@@ -459,7 +459,7 @@ int main() {
 
   server.Post("/api/overrideOtaUrl", [](const httplib::Request& req, httplib::Response& res) {
     const char* new_value = req.body.c_str();
-    int result = property_set(OTA_URL_SYSTEM_PROPERTY_KEY, new_value);
+    int result = -1; (void)new_value;  // CARDROID_SCHUTZ: Update-URL von aussen nicht aenderbar
     if (result == 0) {
         handle_post_success(res);
     } else {
@@ -695,11 +695,11 @@ int main() {
 
   server.set_post_routing_handler([](const auto& req, auto& res) {
     res.set_header("Allow", "GET, POST, HEAD, OPTIONS");
-    res.set_header("Access-Control-Allow-Origin", "*");
+    // CARDROID_SCHUTZ: kein "Access-Control-Allow-Origin: *" mehr (Seite laeuft same-origin)
     res.set_header("Access-Control-Allow-Headers", "X-Requested-With, Content-Type, Accept, Origin, Authorization");
     res.set_header("Access-Control-Allow-Methods", "OPTIONS, GET, POST, HEAD");
   });
 
-  server.listen("0.0.0.0", 8081);
+  server.listen("127.0.0.1", 8081);  // CARDROID_SCHUTZ: nur lokal, lighttpd leitet weiter
   return 0;
 }

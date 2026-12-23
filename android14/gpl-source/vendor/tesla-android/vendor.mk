@@ -3,7 +3,7 @@
 # Version
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.tesla-android.build.version=2026.12.23 \
+    ro.tesla-android.build.version=2026.12.24 \
 
 ################################################################################
 
@@ -82,7 +82,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.tesla-android.virtual-display.is-rear-display-enabled=0 \
     persist.tesla-android.virtual-display.is-rear-display-prioritised=0 \
     persist.drm_hwc.headless.config="1024x768@30" \
-    persist.tesla-android.browser_audio.is_enabled=0 \
+    persist.tesla-android.browser_audio.is_enabled=1 \
     persist.tesla-android.browser_audio.volume=100 \
     persist.tesla-android.virtual-display.is_responsive=0 \
     persist.tesla-android.virtual-display.is_h264=0 \
@@ -324,6 +324,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.tesla-android.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tesla-android.rc \
+    $(LOCAL_PATH)/init/cardroid-schutz.sh:$(TARGET_COPY_OUT_VENDOR)/bin/cardroid-schutz.sh \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/services/iosTethering/bin/usbmuxd:$(TARGET_COPY_OUT_SYSTEM)/bin/usbmuxd \

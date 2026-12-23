@@ -3,7 +3,7 @@
 # Version
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.tesla-android.build.version=2026.12.23 \
+    ro.tesla-android.build.version=2026.12.24 \
 
 ################################################################################
 
@@ -12,7 +12,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.tesla-android.releasetype=RELEASE \
 
-#PRODUCT_DEFAULT_DEV_CERTIFICATE := $(LOCAL_PATH)/signing/releasekey
+PRODUCT_DEFAULT_DEV_CERTIFICATE := $(LOCAL_PATH)/signing/releasekey  # CARDROID_SCHLUESSEL
 PRODUCT_OTA_PUBLIC_KEYS := $(LOCAL_PATH)/signing/platform
 PRODUCT_EXTRA_RECOVERY_KEYS := $(LOCAL_PATH)/signing/platform
 
@@ -295,6 +295,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.tesla-android.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tesla-android.rc \
+    $(LOCAL_PATH)/init/cardroid-schutz.sh:$(TARGET_COPY_OUT_VENDOR)/bin/cardroid-schutz.sh \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/services/iosTethering/bin/usbmuxd:$(TARGET_COPY_OUT_SYSTEM)/bin/usbmuxd \

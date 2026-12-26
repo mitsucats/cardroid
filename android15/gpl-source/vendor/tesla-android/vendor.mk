@@ -3,7 +3,7 @@
 # Version
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.tesla-android.build.version=2026.12.26 \
+    ro.tesla-android.build.version=2026.12.27 \
 
 ################################################################################
 
@@ -296,6 +296,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.tesla-android.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tesla-android.rc \
     $(LOCAL_PATH)/init/cardroid-schutz.sh:$(TARGET_COPY_OUT_VENDOR)/bin/cardroid-schutz.sh \
+    $(LOCAL_PATH)/init/cardroid-cpvollbild.sh:$(TARGET_COPY_OUT_VENDOR)/bin/cardroid-cpvollbild.sh \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/services/iosTethering/bin/usbmuxd:$(TARGET_COPY_OUT_SYSTEM)/bin/usbmuxd \
@@ -335,3 +336,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.waydroid.fake_wifi=* \
+
+# CarDroid: unnoetige System-Apps raus (siehe cardroid-apps-raus/Android.mk)
+PRODUCT_PACKAGES += CarDroidAppsRaus

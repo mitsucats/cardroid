@@ -3,7 +3,7 @@
 # Version
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.tesla-android.build.version=2026.12.26 \
+    ro.tesla-android.build.version=2026.12.27 \
 
 ################################################################################
 
@@ -325,6 +325,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.tesla-android.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tesla-android.rc \
     $(LOCAL_PATH)/init/cardroid-schutz.sh:$(TARGET_COPY_OUT_VENDOR)/bin/cardroid-schutz.sh \
+    $(LOCAL_PATH)/init/cardroid-carplay.sh:$(TARGET_COPY_OUT_VENDOR)/bin/cardroid-carplay.sh \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/services/iosTethering/bin/usbmuxd:$(TARGET_COPY_OUT_SYSTEM)/bin/usbmuxd \
@@ -388,3 +389,6 @@ BUILD_FINGERPRINT := google/redfin/redfin:14/UP1A.231105.001/10817346:user/relea
 # Optimierte Pixeldichte für großes Tesla-Touchscreen-Display
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=200
+
+# CarDroid: unnoetige System-Apps raus (siehe cardroid-apps-raus/Android.mk)
+PRODUCT_PACKAGES += CarDroidAppsRaus

@@ -3,7 +3,7 @@
 # Version
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.tesla-android.build.version=2026.12.28 \
+    ro.tesla-android.build.version=2026.12.31 \
 
 ################################################################################
 
@@ -325,6 +325,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.tesla-android.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tesla-android.rc \
     $(LOCAL_PATH)/init/cardroid-schutz.sh:$(TARGET_COPY_OUT_VENDOR)/bin/cardroid-schutz.sh \
+    $(LOCAL_PATH)/init/cardroid-status.sh:$(TARGET_COPY_OUT_VENDOR)/bin/cardroid-status.sh \
     $(LOCAL_PATH)/init/cardroid-carplay.sh:$(TARGET_COPY_OUT_VENDOR)/bin/cardroid-carplay.sh \
 
 PRODUCT_COPY_FILES += \
